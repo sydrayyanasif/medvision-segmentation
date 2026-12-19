@@ -1,5 +1,7 @@
 # Segmenting synthetic phantoms
 
+[**Open live demo**](https://sydrayyanasif.github.io/medvision-segmentation/) · Explore the 32 synthetic test cases and adjust the segmentation threshold. The browser calculates Dice overlap from the model outputs.
+
 How do thresholding, U-Net and gated skip connections compare when object contrast changes?
 
 Mean Dice over 32 held-out **synthetic** cases was **0.966** for U-Net, **0.944** for gated U-Net and **0.778** for thresholding. Mean IoU was 0.935, 0.897 and 0.653 respectively. The gate did not improve the baseline.
@@ -47,3 +49,7 @@ docker run --rm -p 127.0.0.1:8501:8501 medvision-segmentation
 ```
 
 Open [the local dashboard](http://localhost:8501). The included workflow runs unit tests on pushes and pull requests.
+
+## Browser inference
+
+The demo runs both networks on the device using ONNX Runtime Web 1.22.0. See [runtime license](docs/ONNX-LICENSE) and [third-party notices](docs/ONNX-ThirdPartyNotices.txt). To regenerate the model files and example inputs from the included weights, install onnx==1.18.0 and run python export_web.py.
