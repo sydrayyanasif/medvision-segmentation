@@ -3,457 +3,83 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Segmentation lab · Rayyan Ali</title>
-    <style>
-      * {
-        box-sizing: border-box;
-      }
-      body {
-        margin: 0;
-        color: #152a38;
-        background: #f3f5f7;
-        font:
-          16px/1.55 system-ui,
-          sans-serif;
-      }
-      main {
-        max-width: 1080px;
-        margin: auto;
-        padding: 26px 4vw 48px;
-      }
-      nav,
-      .row {
-        display: flex;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 14px;
-      }
-      nav {
-        justify-content: space-between;
-        padding-bottom: 22px;
-        border-bottom: 1px solid #cdd6df;
-      }
-      a {
-        color: #095e6d;
-        font-weight: 650;
-        text-decoration: none;
-      }
-      a:hover {
-        text-decoration: underline;
-      }
-      small,
-      nav b {
-        font:
-          600 12px/1.5 ui-monospace,
-          monospace;
-        letter-spacing: 1.4px;
-        text-transform: uppercase;
-        color: #117365;
-      }
-      header {
-        margin: 34px 0 26px;
-      }
-      h1 {
-        font-size: clamp(32px, 4.3vw, 52px);
-        letter-spacing: -0.045em;
-        line-height: 1.07;
-        margin: 10px 0 14px;
-      }
-      p {
-        max-width: 78ch;
-        margin: 9px 0;
-        color: #496070;
-      }
-      section,
-      article {
-        background: white;
-        padding: clamp(14px, 2vw, 26px);
-        border: 1px solid #dde4e9;
-        border-radius: 16px;
-        margin: 14px 0;
-      }
-      h2 {
-        font-size: 20px;
-        letter-spacing: -0.02em;
-        margin: 6px 0 14px;
-      }
-      label {
-        flex: 1;
-        min-width: 165px;
-        display: grid;
-        gap: 7px;
-        font-size: 14px;
-        font-weight: 600;
-      }
-      input,
-      select,
-      button {
-        font: inherit;
-        accent-color: #087e71;
-        max-width: 100%;
-        min-width: 0;
-      }
-      input:not([type="range"]),
-      button,
-      select {
-        padding: 10px 13px;
-        border: 1px solid #cbd8de;
-        background: white;
-        color: inherit;
-        border-radius: 8px;
-      }
-      button {
-        cursor: pointer;
-      }
-      button:hover {
-        background: #e7f6f3;
-      }
-      input[type="range"] {
-        width: 100%;
-      }
-      .stats,
-      .grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(146px, 1fr));
-        gap: 12px;
-        margin: 18px 0;
-      }
-      .stats div {
-        background: #e8f5f2;
-        color: #175950;
-        border-radius: 12px;
-        padding: 14px;
-      }
-      .stats strong {
-        display: block;
-        font-size: 26px;
-        letter-spacing: -0.04em;
-      }
-      canvas {
-        width: 100%;
-        border-radius: 8px;
-        image-rendering: pixelated;
-      }
-      svg {
-        display: block;
-        width: 100%;
-        height: auto;
-      }
-      footer,
-      details {
-        margin: 18px 0;
-        color: #496070;
-        font-size: 14px;
-      }
-      summary {
-        cursor: pointer;
-        font-weight: bold;
-      }
-      #error {
-        color: #982c36;
-      }
-      table {
-        width: 100%;
-        text-align: left;
-        border-collapse: collapse;
-      }
-      th,
-      td {
-        padding: 8px;
-        border-bottom: 1px solid #e8ecee;
-      }
-      output {
-        color: #087e71;
-      }
-      #panel {
-        overflow: auto;
-      }
-      img {
-        max-width: 100%;
-      }
-      figure {
-        margin: 0;
-      }
-      figcaption {
-        font-weight: 600;
-        font-size: 14px;
-      }
-      @media (max-width: 540px) {
-        .stats,
-        .grid {
-          grid-template-columns: 1fr 1fr;
-        }
-        .stats strong {
-          font-size: 21px;
-        }
-        table {
-          font-size: 12px;
-        }
-        th,
-        td {
-          padding: 4px;
-        }
-      }
-    </style>
+    <title>MedVision · Segmentation</title>
+    <link rel="stylesheet" href="studio.css" />
   </head>
   <body>
-    <main>
-      <nav>
-        <b>Rayyan Ali &nbsp; / &nbsp; ML Lab</b
+    <header>
+      <div class="row">
+        <b>⌖</b>
+        <h1>MedVision</h1>
+        <span>Segmentation workstation</span>
+      </div>
+      <div class="row">
+        <small>SYNTHETIC DATA ONLY</small
         ><a href="https://github.com/sydrayyanasif/medvision-segmentation"
-          >View on GitHub ↗</a
+          >Source ↗</a
         >
-      </nav>
-      <header>
-        <small>Computer vision</small>
-        <h1>Segmentation lab</h1>
-        <p>
-          Inspect synthetic phantoms and compare U-Net probability maps with a
-          gated variant. Move the threshold to see the effect on Dice overlap.
-        </p>
-      </header>
+      </div>
+    </header>
+    <main>
+      <aside>
+        <h2>Case library</h2>
+        <small>32 TEST PHANTOMS</small>
+        <div id="library"></div>
+      </aside>
       <section>
-        <div class="row">
-          <label
-            >Test case <output id="case"></output
-            ><input type="range" id="n" min="1" max="32" value="1" /></label
-          ><label
-            >Mask threshold <output id="cut"></output
-            ><input
-              id="t"
-              type="range"
-              min=".05"
-              max=".95"
-              step=".05"
-              value=".5"
-          /></label>
+        <nav>
+          <button id="prev" aria-label="Previous case">‹</button
+          ><strong id="case">Case 01</strong
+          ><button id="next" aria-label="Next case">›</button
+          ><input
+            type="range"
+            aria-label="Case"
+            id="n"
+            min="1"
+            max="32"
+            value="1"
+          />
+        </nav>
+        <div id="views"></div>
+        <div class="row key">
+          <span>● Reference</span><span>● Model</span
+          ><span>● False positive</span><span>● Missed pixel</span>
         </div>
-        <p id="status">Loading model weights and browser runtime…</p>
-        <div id="error" role="alert"></div>
-        <div id="stats" class="stats"></div>
-        <div id="panel"></div>
+        <div id="probe" class="mono">
+          Point at any image to read both probabilities.
+        </div>
       </section>
-      <h2>How to read this experiment</h2>
-      <p>
-        The networks learned on synthetic shapes. These results have no clinical
-        interpretation. White pixels represent the foreground. Dice compares the
-        thresholded prediction with the generated reference mask.
-      </p>
-      <details>
-        <summary>Reference results</summary>
-        <img
-          loading="lazy"
-          src="comparison.png"
-          alt="Offline experiment results"
-        />
-      </details>
-      <footer>
-        Runs in your browser ·
-        <a href="https://github.com/sydrayyanasif/medvision-segmentation#readme"
-          >Methods and limitations ↗</a
+      <article>
+        <h2>Display controls</h2>
+        <label
+          >Overlay<select id="view">
+            <option value="mask">Binary masks</option>
+            <option value="prob">Probability</option>
+            <option value="error">Errors</option>
+            <option value="diff">Disagreement</option>
+          </select></label
         >
-      </footer>
+        <label
+          >Threshold <output id="cut"></output
+          ><input type="range" id="t" min=".05" max=".95" step=".01" value=".5"
+        /></label>
+        <label
+          >Opacity <output id="alpha"></output
+          ><input type="range" id="opacity" value="65" min="0" max="100"
+        /></label>
+        <h2>Overlap scores</h2>
+        <div id="metrics">Loading networks…</div>
+        <button class="cta" id="download" disabled>Export metrics ↓</button
+        ><button id="reset">Reset controls</button>
+        <p>
+          Educational demonstration using generated shapes. No patient data or
+          clinical validation.
+        </p>
+        <a href="comparison.png">Reference experiment ↗</a>
+      </article>
     </main>
+    <div id="error" role="alert"></div>
     <script src="ort.wasm.min.js"></script>
-    <script>
-      const $ = (id) => document.getElementById(id),
-        fmt = (n) => n.toFixed(3),
-        sum = (a) => a.reduce((x, y) => x + y, 0);
-      function stats(obj) {
-        $("stats").innerHTML = Object.entries(obj)
-          .map(([k, v]) => "<div>" + k + "<strong>" + v + "</strong></div>")
-          .join("");
-      }
-      function chart(lines, top) {
-        const colors = ["#087e71", "#e38a35", "#5264ab"];
-        let svg =
-          '<svg viewBox="0 0 770 258" role="img" aria-label="Line plot">';
-        for (let i = 0; i <= 4; i++) {
-          let y = 218 - i * 50;
-          svg +=
-            '<path stroke="#e0e6eb" d="M62 ' +
-            y +
-            'H750"/><text x="4" y="' +
-            (y + 5) +
-            '" fill="#526579">' +
-            ((i * top) / 4).toFixed(2) +
-            "</text>";
-        }
-        Object.entries(lines).forEach(([key, a], i) => {
-          let pts = a
-            .map(
-              (v, j) =>
-                62 +
-                (688 * j) / Math.max(1, a.length - 1) +
-                "," +
-                (218 - (v * 200) / top),
-            )
-            .join(" ");
-          svg +=
-            '<polyline points="' +
-            pts +
-            '" stroke="' +
-            colors[i] +
-            '" fill="none" stroke-width="3"/><text x="' +
-            (62 + i * 222) +
-            '" y="247" fill="' +
-            colors[i] +
-            '">● ' +
-            key +
-            "</text>";
-        });
-        return svg + "</svg>";
-      }
-      window.addEventListener(
-        "error",
-        (e) => ($("error").textContent = e.message),
-      );
-      window.addEventListener(
-        "unhandledrejection",
-        (e) => ($("error").textContent = String(e.reason)),
-      );
-      const med = true,
-        names = med ? ["UNet", "GatedUNet"] : ["SRCNN", "Residual"];
-      let cases,
-        nets,
-        custom,
-        version = 0;
-      function render(title, array) {
-        let f = document.createElement("figure"),
-          c = document.createElement("canvas"),
-          label = document.createElement("figcaption");
-        c.width = c.height = 64;
-        label.textContent = title;
-        let ctx = c.getContext("2d"),
-          im = ctx.createImageData(64, 64);
-        array.forEach((v, i) => {
-          im.data.fill(Math.round(255 * v), 4 * i, 4 * i + 3);
-          im.data[4 * i + 3] = 255;
-        });
-        ctx.putImageData(im, 0, 0);
-        f.append(c, label);
-        $("panel").append(f);
-      }
-      async function draw() {
-        if (!nets) return;
-        let v = ++version,
-          j = +$("n").value - 1,
-          t = med ? +$("t").value : 0.5;
-        $("case").value = custom ? "Custom" : j + 1;
-        if (med) $("cut").value = t.toFixed(2);
-        let x = custom || cases.slice(j * 8192, j * 8192 + 4096),
-          y = cases.slice(j * 8192 + 4096, (j + 1) * 8192);
-        let preds = await Promise.all(
-          nets.map(async (net) =>
-            (
-              await net.run({
-                image: new ort.Tensor("float32", x, [1, 1, 64, 64]),
-              })
-            ).output.data.map((a) =>
-              med ? 1 / (1 + Math.exp(-a)) : Math.max(0, Math.min(1, a)),
-            ),
-          ),
-        );
-        if (v !== version) return;
-        $("panel").className = "grid";
-        $("panel").replaceChildren();
-        render(med ? "Phantom" : "Bicubic", x);
-        if (!custom) render("Reference", y);
-        let metrics = {};
-        preds.forEach((a, k) => {
-          if (med) {
-            const mask = a.map((p) => Number(p >= t));
-            render(names[k] + " mask", mask);
-            metrics[names[k] + " Dice"] = fmt(
-              (2 * sum(mask.map((p, i) => p * y[i]))) / (sum(mask) + sum(y)),
-            );
-          } else {
-            render(names[k], a);
-            if (!custom)
-              metrics[names[k] + " PSNR"] =
-                (
-                  10 * Math.log10(4096 / sum(a.map((p, i) => (p - y[i]) ** 2)))
-                ).toFixed(2) + " dB";
-          }
-        });
-        if (med) {
-          render("U-Net probability", preds[0]);
-          render("Gated probability", preds[1]);
-          render(
-            "Disagreement",
-            preds[0].map((a, i) => Math.abs(a - preds[1][i])),
-          );
-        }
-        stats(metrics);
-        $("status").textContent = custom
-          ? "Move the test case slider to return to the benchmark. No ground truth available for uploads."
-          : "Inference complete · 64 × 64 pixels";
-      }
-      async function init() {
-        ort.env.wasm.numThreads = 1;
-        const res = await fetch("cases.bin");
-        if (!res.ok) throw Error("Missing test cases");
-        cases = new Float32Array(await res.arrayBuffer());
-        nets = await Promise.all(
-          names.map((n) =>
-            ort.InferenceSession.create(n + ".onnx", {
-              executionProviders: ["wasm"],
-            }),
-          ),
-        );
-        $("n").oninput = () => {
-          custom = null;
-          if (!med) $("file").value = "";
-          draw();
-        };
-        if (med) $("t").oninput = draw;
-        else
-          $("file").onchange = async () => {
-            const file = $("file").files[0];
-            if (!file) return;
-            const bmp = await createImageBitmap(file),
-              s = Math.min(bmp.width, bmp.height);
-            const c = document.createElement("canvas");
-            c.width = c.height = 32;
-            const ctx = c.getContext("2d");
-            ctx.drawImage(
-              bmp,
-              (bmp.width - s) / 2,
-              (bmp.height - s) / 2,
-              s,
-              s,
-              0,
-              0,
-              32,
-              32,
-            );
-            bmp.close();
-            const d = ctx.getImageData(0, 0, 32, 32).data;
-            const kernel = (x) =>
-              x <= 1
-                ? 1.25 * x ** 3 - 2.25 * x * x + 1
-                : -0.75 * x ** 3 + 3.75 * x * x - 6 * x + 3;
-            const clamp = (n) => Math.min(31, Math.max(0, n));
-            custom = Float32Array.from({ length: 4096 }, (_, i) => {
-              let x = (i % 64) / 2 - 0.25,
-                y = Math.floor(i / 64) / 2 - 0.25,
-                value = 0;
-              for (let a = Math.floor(x) - 1; a <= Math.floor(x) + 2; a++)
-                for (let b = Math.floor(y) - 1; b <= Math.floor(y) + 2; b++) {
-                  let k = 4 * (32 * clamp(b) + clamp(a));
-                  value +=
-                    (kernel(Math.abs(x - a)) *
-                      kernel(Math.abs(y - b)) *
-                      (0.299 * d[k] + 0.587 * d[k + 1] + 0.114 * d[k + 2])) /
-                    255;
-                }
-              return Math.max(0, Math.min(1, value));
-            });
-            draw();
-          };
-        await draw();
-      }
-      init();
-    </script>
+    <script src="studio.js"></script>
   </body>
 </html>

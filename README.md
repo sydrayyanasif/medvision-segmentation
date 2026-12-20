@@ -1,6 +1,10 @@
 # Segmenting synthetic phantoms
 
-[**Open live demo**](https://sydrayyanasif.github.io/medvision-segmentation/) · Explore the 32 synthetic test cases and adjust the segmentation threshold. The browser calculates Dice overlap from the model outputs.
+[**Open live demo**](https://sydrayyanasif.github.io/medvision-segmentation/) · [Watch the walkthrough](https://sydrayyanasif.github.io/media/medvision-segmentation.mp4)
+
+Select a thumbnail and compare the predictions with the target. Adjust opacity, highlight false positives and false negatives, and export case metrics as CSV. This synthetic experiment is for education only.
+
+![Four segmentation views with mask and error overlays](docs/preview.png)
 
 How do thresholding, U-Net and gated skip connections compare when object contrast changes?
 
